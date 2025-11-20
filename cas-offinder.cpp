@@ -404,7 +404,11 @@ void Cas_OFFinder::compareAll(const char* outfilename, bool issummary) {
 									is_reversed_pam = true;
 									bulge_index = -bi.second;
 								} else {
-									is_reversed_pam = false;
+									if (m_directions[dev_index][i] == '-') {
+										is_reversed_pam = true;
+									} else {
+										is_reversed_pam = false;
+									}
 									bulge_index = bi.second;
 								}
 								if (isnumeric(bi.first)) {
